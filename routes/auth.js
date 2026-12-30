@@ -13,7 +13,7 @@ const router = express.Router();
 
 //function to sign a JWT token for the user
 // This function signs a JWT token for the user with their id and role as payload. The token expires in 7 days.
-function.signToken(user)
+function signToken(user)
 {
     return jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
         expiresIn: '7d',
@@ -22,8 +22,7 @@ function.signToken(user)
 }
 
 // Post api route for user registration
-router.post('/register', async (req, res) => 
-{
+router.post('/register', async (req, res) => {
 
     try {
         const { name, email, password, role } = req.body;
@@ -61,19 +60,18 @@ router.post('/register', async (req, res) =>
 });
 
 // Post api route for user login
-router.post('/login', async (req, res) => 
-{
+router.post('/login', async (req, res) => {
 
     try {
-        const { email, password} = req.body;
-        
+        const { email, password } = req.body;
+
         //Validate that the user has provided all required fields
-       //Find user by email and check if the user exists in the database.
-       //  If the user does not exist, return a 404 error.
-       //  If the user exists, compare the provided password with the hashed password stored in the database using bcrypt.
-       //  If the passwords match, sign a JWT token for the user and return it along with the user's id, name, email, and role. 
-       // If the passwords do not match, return a 400 error indicating invalid credentials.
-        const user = await User.findOne({ email: (email || '' ).toLowerCase() });
+        //Find user by email and check if the user exists in the database.
+        //  If the user does not exist, return a 404 error.
+        //  If the user exists, compare the provided password with the hashed password stored in the database using bcrypt.
+        //  If the passwords match, sign a JWT token for the user and return it along with the user's id, name, email, and role. 
+        // If the passwords do not match, return a 400 error indicating invalid credentials.
+        const user = await User.findOne({ email: (email || '').toLowerCase() });
         if (!user) {
             return res.status(404).json({ message: 'User not Found' });
         }
@@ -89,7 +87,7 @@ router.post('/login', async (req, res) =>
         });
     }
     catch (error) {
-        res.status(500).json({ message:  err.message });
+        res.status(500).json({ message: err.message });
     }
 });
 
