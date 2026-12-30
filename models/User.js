@@ -4,8 +4,9 @@ const userSchema = new mongoose.Schema(
     {
         // This is the user schema for both the user and the barber.
         // The user can book a barber and the barber can accept or reject the booking
-        name: { type: String, required: true, unique: true, trim: true },
-        email: { type: String, required: true },
+        name: { type: String, required: true, trim: true },
+        email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+        password: { type: String, required: true, select: false },
         role: { type: String, enum: ['user', 'barber'], default: 'user' },
 
         // This is fields which are only for the barber role

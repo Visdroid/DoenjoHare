@@ -25,7 +25,7 @@ function signToken(user)
 router.post('/register', async (req, res) => {
 
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password, role, city, description } = req.body;
         //Validate that the user has provided all required fields
         if (!name || !email || !password) {
             return res.status(400).json({ message: 'Please provide name, email and password' });
@@ -40,6 +40,7 @@ router.post('/register', async (req, res) => {
         const hashed = await bcrypt.hash(password, 10);
         const isBarber = role === 'barber';
         const user = new User({
+            name,
             email: email.toLowerCase(),
             password: hashed,
             role: isBarber ? 'barber' : 'user',
@@ -71,7 +72,7 @@ router.post('/login', async (req, res) => {
         //  If the user exists, compare the provided password with the hashed password stored in the database using bcrypt.
         //  If the passwords match, sign a JWT token for the user and return it along with the user's id, name, email, and role. 
         // If the passwords do not match, return a 400 error indicating invalid credentials.
-        const user = await User.findOne({ email: (email || '').toLowerCase() });
+        const user = await User.findOne({ email: (email || '').toLowerCase() }).select('+password');
         if (!user) {
             return res.status(404).json({ message: 'User not Found' });
         }
@@ -87,7 +88,7 @@ router.post('/login', async (req, res) => {
         });
     }
     catch (error) {
-        res.status(500).json({ message: err.message });
+        res.status(500).json({ message: error.message });
     }
 });
 

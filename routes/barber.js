@@ -12,13 +12,25 @@ const { authRequired, requireRole } = require('../middleware/auth');
 // Import the auth middleware
 const router = express.Router();
 
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
+let supabaseClient;
+
+function getSupabaseClient() {
+    if (!supabaseClient) {
+        const supabaseUrl = process.env.SUPABASE_URL;
+        const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY;
+        if (!supabaseUrl || !supabaseKey) {
+            throw new Error('Supabase storage is not configured.');
+        }
+        supabaseClient = createClient(supabaseUrl, supabaseKey);
+    }
+    return supabaseClient;
+}
 
 
 router.get('/barbers', async (req, res) => {
     try {
         const { city } = req.query;
-        const filter = { roles: 'barber' };
+        const filter = { role: 'barber' };
         if (city) {
             filter.city = new RegExp(city, 'i');
         }
@@ -56,6 +68,11 @@ router.post(
             }
 
             const bucket = process.env.SUPABASE_BUCKET;
+            if (!bucket || !process.env.SUPABASE_URL ||
+                !(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY)) {
+                return res.status(503).json({ message: 'Image storage is not configured' });
+            }
+            const supabase = getSupabaseClient();
             const urls = [];
             // Upload each image to Supabase storage
 
@@ -107,11 +124,14 @@ router.put('/barber/profile', authRequired, requireRole('barber'), async (req, r
         const { city, price, description } = req.body;
 
         //New Mongoose 9 use returnDocument: 'after' instead of new: true to return the updated document after the update operation
-        const barber = await User.findByIdandUpdate(
+        const barber = await User.findByIdAndUpdate(
             req.user.id,
             { city, price, description },
             {returnDocument: 'after'}
         ).select('-password');
+        if (!barber) {
+            return res.status(404).json({ message: 'Barber not found' });
+        }
         res.json(barber);
     }catch (error) {
         res.status(500).json({ message: error.message });

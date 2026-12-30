@@ -25,21 +25,31 @@ app.get('/', (req, res) => res.json({ ok: true, server: 'barber-api' }));
 app.use('/api/auth', authRoutes);
 app.use('/api', barberRoutes);
 app.use('/api/bookings', bookingRoutes);
-//Error handling middleware to catch any unhandled errors and return a 500 status code with the error message.
+
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({
-        message: err.message || 'Server error'
-
+        message: err.message || 'Server error',
     });
-    const PORT = process.env.PORT || 5000;
-    mongoose
-        .connect(process.env.MONGO_URI)
-        .then(() => {
-            console.log('MongoDB connected');
-            app.apply.listen(PORT, () => console.log(`Server running on http://localhost: ${PORT}`));
-        }).catch((err) => {
-            console.error('MongoDB connection error:', err.message);
-            process.exit(1);
-        });
+});
+
+async function startServer() {
+    const mongoUri = process.env.MONGO_URI || process.env.Mongo_URI;
+    if (!mongoUri) {
+        throw new Error('Set MONGO_URI in your environment before starting the server.');
+    }
+    if (!process.env.JWT_SECRET) {
+        throw new Error('Set JWT_SECRET in your environment before starting the server.');
+    }
+
+    await mongoose.connect(mongoUri);
+    console.log('MongoDB connected');
+
+    const port = Number(process.env.PORT) || 5000;
+    app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+}
+
+startServer().catch((error) => {
+    console.error('Server startup failed:', error.message);
+    process.exitCode = 1;
 });
