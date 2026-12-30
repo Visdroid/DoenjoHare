@@ -1,0 +1,19 @@
+const mongoose = require('mongoose');
+
+const userSchema = new mongoose.Schema(
+    {
+
+        name: { type: String, required: true, unique: true, trim: true },
+        email: { type: String, required: true },
+        role: { type: String, enum: ['user', 'barber'], default: 'user' },
+
+        // This is fields which are only for the barber role
+        city: { type: String, trim: true },
+        price: { type: Number, min: 0 },
+        description: { type: String, },
+        portfolio: [{ type: String}] //This is the superbase varible for storage of images for the barber's portfolio
+    },
+    { timestamps: true }
+);
+
+module.exports = mongoose.model('User', userSchema);
