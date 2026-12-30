@@ -10,6 +10,8 @@ const bookingSchema = new mongoose.Schema({
     location: { type: String, required: true },
     date: { type: Date, required: true },
     notes: { type: String },
+
+    // This is the status of the booking. It can be pending, accepted, completed or cancelled.
     status: {
         type: String,
         enum: ['pending', 'accepted', 'completed', 'cancelled'],

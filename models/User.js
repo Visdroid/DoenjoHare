@@ -2,7 +2,8 @@ const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema(
     {
-
+        // This is the user schema for both the user and the barber.
+        // The user can book a barber and the barber can accept or reject the booking
         name: { type: String, required: true, unique: true, trim: true },
         email: { type: String, required: true },
         role: { type: String, enum: ['user', 'barber'], default: 'user' },
