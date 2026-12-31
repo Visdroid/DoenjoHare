@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Container, Form, Button, Alert, Row, Col } from 'react-bootstrap';
+import { Container, Form, Button, Alert, Row, Col, Card } from 'react-bootstrap';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../api.js';
 import { useAuth } from '../auth.jsx';
@@ -39,63 +39,74 @@ export default function Register() {
   }
 
   return (
-    <Container className="my-5" style={{ maxWidth: 600 }}>
-      <h2>Create an Account</h2>
-      {error && <Alert variant="danger">{error}</Alert>}
-      <Form onSubmit={submit}>
-        <Form.Group className="mb-3">
-          <Form.Label>I am a...</Form.Label>
-          <Form.Select name="role" value={form.role} onChange={update}>
-            <option value="user">Client (looking for service)</option>
-            <option value="barber">Barber / Stylist (providing service)</option>
-          </Form.Select>
-        </Form.Group>
+    <Container className="my-5" style={{ maxWidth: 620 }}>
+      <Card className="fade-up">
+        <Card.Body className="p-4">
+          <h2 className="mb-1">Create your account</h2>
+          <p className="text-muted mb-4">
+            Join as a client to book, or as a barber to offer services.
+          </p>
 
-        <Form.Group className="mb-3">
-          <Form.Label>Name</Form.Label>
-          <Form.Control name="name" value={form.name} onChange={update} required />
-        </Form.Group>
+          {error && <Alert variant="danger">{error}</Alert>}
 
-        <Form.Group className="mb-3">
-          <Form.Label>Email</Form.Label>
-          <Form.Control type="email" name="email" value={form.email} onChange={update} required />
-        </Form.Group>
-
-        <Form.Group className="mb-3">
-          <Form.Label>Password</Form.Label>
-          <Form.Control type="password" name="password" value={form.password} onChange={update} required minLength={6} />
-        </Form.Group>
-
-        {form.role === 'barber' && (
-          <>
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>City</Form.Label>
-                  <Form.Control name="city" value={form.city} onChange={update} required />
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Price (per session)</Form.Label>
-                  <Form.Control type="number" name="price" value={form.price} onChange={update} required />
-                </Form.Group>
-              </Col>
-            </Row>
+          <Form onSubmit={submit}>
             <Form.Group className="mb-3">
-              <Form.Label>Description</Form.Label>
-              <Form.Control as="textarea" rows={2} name="description" value={form.description} onChange={update} />
+              <Form.Label>I am a…</Form.Label>
+              <Form.Select name="role" value={form.role} onChange={update}>
+                <option value="user">Client (looking for service)</option>
+                <option value="barber">Barber / Stylist (providing service)</option>
+              </Form.Select>
             </Form.Group>
-          </>
-        )}
 
-        <Button type="submit" disabled={loading}>
-          {loading ? 'Creating...' : 'Register'}
-        </Button>
-        <p className="mt-3">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-      </Form>
+            <Form.Group className="mb-3">
+              <Form.Label>Name</Form.Label>
+              <Form.Control name="name" value={form.name} onChange={update} required />
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+              <Form.Label>Email</Form.Label>
+              <Form.Control type="email" name="email" value={form.email} onChange={update} required />
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+              <Form.Label>Password</Form.Label>
+              <Form.Control type="password" name="password" value={form.password} onChange={update} required minLength={6} />
+            </Form.Group>
+
+            {form.role === 'barber' && (
+              <>
+                <Row>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>City</Form.Label>
+                      <Form.Control name="city" value={form.city} onChange={update} required />
+                    </Form.Group>
+                  </Col>
+                  <Col md={6}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Price (per session)</Form.Label>
+                      <Form.Control type="number" name="price" value={form.price} onChange={update} required />
+                    </Form.Group>
+                  </Col>
+                </Row>
+                <Form.Group className="mb-3">
+                  <Form.Label>Short bio</Form.Label>
+                  <Form.Control as="textarea" rows={2} name="description" value={form.description} onChange={update} />
+                </Form.Group>
+              </>
+            )}
+
+            <Button type="submit" disabled={loading} className="w-100">
+              {loading ? 'Creating account…' : 'Create account'}
+            </Button>
+          </Form>
+
+          <p className="mt-3 text-center mb-0">
+            Already have an account?{' '}
+            <Link to="/login" style={{ color: '#f0b429' }}>Sign in</Link>
+          </p>
+        </Card.Body>
+      </Card>
     </Container>
   );
 }

@@ -6,7 +6,7 @@ import api from '../api.js';
 export default function Home() {
   const [barbers, setBarbers] = useState([]);
   const [city, setCity] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   async function load(cityFilter = '') {
     setLoading(true);
@@ -28,58 +28,81 @@ export default function Home() {
 
   return (
     <Container className="my-4">
-      <div className="hero mb-4">
+      <div className="hero mb-4 fade-up">
         <h1>Find a Barber or Stylist Near You</h1>
-        <p className="mb-0">Book a professional to come to your location.</p>
+        <p>
+          Vetted professionals, a live portfolio and on-location booking — in
+          just a few taps.
+        </p>
       </div>
 
       <Form
-        className="d-flex mb-4"
+        className="d-flex mb-4 fade-up delay-1"
         onSubmit={(e) => {
           e.preventDefault();
           load(city);
         }}
       >
         <Form.Control
-          placeholder="Filter by city (e.g. Cape Town)"
+          placeholder="Search by city (e.g. Cape Town)"
           value={city}
           onChange={(e) => setCity(e.target.value)}
         />
         <Button type="submit" className="ms-2">Search</Button>
       </Form>
 
-      {loading && <p>Loading...</p>}
-      {!loading && barbers.length === 0 && <p>No barbers found yet.</p>}
-
       <Row>
-        {barbers.map((b) => (
-          <Col md={4} key={b._id} className="mb-4">
-            <Card className="h-100 shadow-sm">
-              {b.portfolio?.[0] ? (
-                <Card.Img variant="top" src={b.portfolio[0]} alt={b.name} />
-              ) : (
-                <div
-                  className="bg-secondary text-white d-flex align-items-center justify-content-center"
-                  style={{ height: 220 }}
-                >
-                  No photo
-                </div>
-              )}
-              <Card.Body>
-                <Card.Title>{b.name}</Card.Title>
-                <Card.Subtitle className="mb-2 text-muted">{b.city}</Card.Subtitle>
-                <Card.Text>
-                  {b.description || 'Professional barber / stylist.'}
-                  <br />
-                  <strong>${b.price}</strong> per session
-                </Card.Text>
-                <Button as={Link} to={`/barbers/${b._id}`} variant="primary">
-                  View & Book
-                </Button>
-              </Card.Body>
-            </Card>
+        {loading &&
+          [1, 2, 3].map((n) => (
+            <Col md={4} key={n} className="mb-4">
+              <div className="skeleton" />
+            </Col>
+          ))}
+
+        {!loading && barbers.length === 0 && (
+          <Col>
+            <p className="text-muted">No barbers found yet — try another city.</p>
           </Col>
-        ))}
+        )}
+
+        {!loading &&
+          barbers.map((b, i) => (
+            <Col md={4} key={b._id} className="mb-4">
+              <Card className={`h-100 fade-up delay-${(i % 3) + 1}`}>
+                {b.portfolio?.[0] ? (
+                  <Card.Img variant="top" src={b.portfolio[0]} alt={b.name} />
+                ) : (
+                  <div
+                    className="d-flex align-items-center justify-content-center text-muted"
+                    style={{ height: 220, background: 'rgba(148,163,184,.12)' }}
+                  >
+                    No photo
+                  </div>
+                )}
+                <Card.Body>
+                  <Card.Title>{b.name}</Card.Title>
+                  <Card.Subtitle className="mb-2">📍 {b.city}</Card.Subtitle>
+                  <Card.Text style={{ color: '#cbd5e1' }}>
+                    {b.description || 'Professional barber / stylist.'}
+                    <br />
+                    {b.price != null && b.price !== '' ? (
+                      <>
+                        <strong style={{ color: '#f0b429' }}>
+                          ${Number(b.price).toLocaleString()}
+                        </strong>{' '}
+                        <span className="text-muted">per session</span>
+                      </>
+                    ) : (
+                      <span className="text-muted">Price on request</span>
+                    )}
+                  </Card.Text>
+                  <Button as={Link} to={`/barbers/${b._id}`} variant="primary">
+                    View & Book
+                  </Button>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
       </Row>
     </Container>
   );

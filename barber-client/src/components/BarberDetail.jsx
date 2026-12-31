@@ -14,38 +14,56 @@ export default function BarberDetail() {
       .catch(console.error);
   }, [id]);
 
-  if (!barber) return <Container className="my-5">Loading...</Container>;
+  if (!barber) {
+    return (
+      <Container className="my-5">
+        <div className="skeleton" style={{ height: 320 }} />
+      </Container>
+    );
+  }
 
   return (
     <Container className="my-4">
       <Button as={Link} to="/" variant="secondary" size="sm" className="mb-3">
-        ← Back
+        ← Back to discover
       </Button>
-      <Row>
+      <Row className="g-4">
         <Col md={4}>
-          <Card>
+          <Card className="fade-up">
             <Card.Body>
               <h3>{barber.name}</h3>
               <p className="text-muted mb-1">📍 {barber.city}</p>
-              <p className="mb-1"><strong>${barber.price}</strong> / session</p>
-              <p>{barber.description}</p>
-              <Button as={Link} to={`/book/${barber._id}`} variant="success">
+              <p className="mb-2">
+                {barber.price != null && barber.price !== '' ? (
+                  <>
+                    <strong style={{ color: '#f0b429', fontSize: '1.25rem' }}>
+                      ${Number(barber.price).toLocaleString()}
+                    </strong>{' '}
+                    <span className="text-muted">/ session</span>
+                  </>
+                ) : (
+                  <span className="text-muted">Price on request</span>
+                )}
+              </p>
+              <p style={{ color: '#cbd5e1' }}>{barber.description}</p>
+              <Button
+                as={Link}
+                to={`/book/${barber._id}`}
+                variant="success"
+                className="w-100"
+              >
                 Request This Barber
               </Button>
             </Card.Body>
           </Card>
         </Col>
         <Col md={8}>
-          <h5>Portfolio</h5>
+          <h5 className="mb-3">Portfolio</h5>
           {barber.portfolio?.length ? (
-            <Row>
+            <Row className="g-3">
               {barber.portfolio.map((url, i) => (
-                <Col xs={6} md={4} key={i} className="mb-3">
-                  <Image
-                    src={url}
-                    thumbnail
-                    style={{ height: 140, objectFit: 'cover', width: '100%' }}
-                  />
+                <Col xs={6} md={4} key={i} className={`fade-up delay-${(i % 3) + 1}`}>
+                  <Image src={url} className="portfolio-thumb w-100" />
                 </Col>
               ))}
             </Row>

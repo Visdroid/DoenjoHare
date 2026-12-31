@@ -12,13 +12,13 @@ export default function AppNavbar() {
   }
 
   return (
-    <Navbar bg="dark" variant="dark" expand="md" className="mb-3">
+    <Navbar expand="md" sticky="top">
       <Container>
         <Navbar.Brand as={Link} to="/">✂️ ShearLux</Navbar.Brand>
-        <Navbar.Toggle />
-        <Navbar.Collapse>
+        <Navbar.Toggle aria-controls="main-nav" />
+        <Navbar.Collapse id="main-nav">
           <Nav className="me-auto">
-            <Nav.Link as={Link} to="/">Home</Nav.Link>
+            <Nav.Link as={Link} to="/">Discover</Nav.Link>
             {user?.role === 'user' && (
               <Nav.Link as={Link} to="/my-bookings">My Bookings</Nav.Link>
             )}
@@ -26,11 +26,11 @@ export default function AppNavbar() {
               <Nav.Link as={Link} to="/barber-dashboard">Dashboard</Nav.Link>
             )}
           </Nav>
-          <Nav>
+          <Nav className="align-items-center gap-2">
             {user ? (
               <>
-                <Navbar.Text className="me-3">
-                  Hi, {user.name} ({user.role})
+                <Navbar.Text className="me-2 d-none d-md-inline">
+                  {user.name} · <span className="text-capitalize">{user.role}</span>
                 </Navbar.Text>
                 <Button variant="outline-light" size="sm" onClick={handleLogout}>
                   Logout
@@ -38,8 +38,10 @@ export default function AppNavbar() {
               </>
             ) : (
               <>
-                <Nav.Link as={Link} to="/login">Login</Nav.Link>
-                <Nav.Link as={Link} to="/register">Register</Nav.Link>
+                <Nav.Link as={Link} to="/login">Sign in</Nav.Link>
+                <Button as={Link} to="/register" variant="primary" size="sm">
+                  Get Started
+                </Button>
               </>
             )}
           </Nav>
