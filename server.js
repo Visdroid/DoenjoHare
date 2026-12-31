@@ -7,7 +7,7 @@ const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
 const barberRoutes = require('./routes/barber');
-const bookingRoutes = require('./routes/booking');
+const bookingRoutes = require('./routes/bookings');
 
 const app = express();
 
@@ -25,6 +25,8 @@ app.get('/', (req, res) => res.json({ ok: true, server: 'barber-api' }));
 app.use('/api/auth', authRoutes);
 app.use('/api', barberRoutes);
 app.use('/api/bookings', bookingRoutes);
+
+app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 
 app.use((err, req, res, next) => {
     console.error(err);

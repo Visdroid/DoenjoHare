@@ -57,7 +57,7 @@ router.get('/barbers/:id', async (req, res) => {
 });
 
 router.post(
-    '/barbers/upload',
+    '/barber/upload',
     authRequired, // User must be authenticated to upload images
     requireRole('barber'),// User must have the 'barber' role to upload images
     upload.array('images', 5),
