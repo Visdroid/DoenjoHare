@@ -1,3 +1,4 @@
-# Ignore node_modules and environment files
 node_modules
+barber-client/node_modules
 .env
+*.log
