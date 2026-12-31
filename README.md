@@ -11,4 +11,4 @@ A full-stack MERN app that connects clients with barbers and stylists who come t
 ![Barber Detail](./docs/screenshot-detail.png)
 
 ### Barber Dashboard
-![Barber Dashboard](./docs/barberDashboard.png)
+![Barber Dashboard](./docs/screenshot-barberDashboard.png)
