@@ -1,6 +1,6 @@
 # ✂️ DoenjoHare — ShearLux
 
-A full-stack MERN app that connects clients with barbers and stylists who come to their location.
+A full-stack MERN app that connects clients with barbers and stylists who come to their location. A User can request a booking from a barber or stylist to come to specific location and proivde the service requested
 
 ## Screenshots
 
